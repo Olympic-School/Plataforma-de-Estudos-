@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Olympic School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="font-sans bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-center">
+                <div class="flex items-center">
+                    <i class="fas fa-medal text-3xl mr-3 text-yellow-400"></i>
+                    <div>
+                        <h1 class="text-3xl font-bold">Olympic School</h1>
+                        <p class="text-sm opacity-90">Preparação 2025 para Olimpíadas Científicas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Form Header -->
+            <div class="bg-blue-600 text-white p-6 text-center">
+                <h2 class="text-2xl font-bold">Cadastre-se na Olympic School</h2>
+                <p class="mt-2">Escolha seu perfil e comece sua jornada olímpica em 2025</p>
+            </div>
+            
+            <!-- Form Tabs -->
+            <div class="flex border-b border-gray-200">
+                <button id="student-tab" class="form-tab active flex-1 py-4 text-center" onclick="switchForm('student')">
+                    <i class="fas fa-user-graduate mr-2"></i> Sou Aluno
+                </button>
+                <button id="teacher-tab" class="form-tab flex-1 py-4 text-center" onclick="switchForm('teacher')">
+                    <i class="fas fa-chalkboard-teacher mr-2"></i> Sou Professor
+                </button>
+            </div>
+            
+            <!-- Student Form -->
+            <div id="student-form" class="p-6">
+                <form id="register-student">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Personal Info -->
+                        <div class="md:col-span-2">
+                            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">
+                                <i class="fas fa-id-card mr-2 text-blue-600"></i> Informações Pessoais
+                            </h3>
+                        </div>
+                        
+                        <div>
+                            <label for="student-name" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo*</label>
+                            <input type="text" id="student-name" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="student-name-error" class="error-message hidden">Por favor, insira seu nome completo</div>
+                        </div>
+                        
+                        <div>
+                            <label for="student-email" class="block text-sm font-medium text-gray-700 mb-1">E-mail*</label>
+                            <input type="email" id="student-email" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="student-email-error" class="error-message hidden">Por favor, insira um e-mail válido</div>
+                        </div>
+                        
+                        <div>
+                            <label for="student-cpf" class="block text-sm font-medium text-gray-700 mb-1">CPF*</label>
+                            <input type="text" id="student-cpf" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" 
+                                   placeholder="000.000.000-00">
+                            <div id="student-cpf-error" class="error-message hidden">Por favor, insira um CPF válido</div>
+                        </div>
+                        
+                        <div>
+                            <label for="student-birth" class="block text-sm font-medium text-gray-700 mb-1">Data de Nascimento*</label>
+                            <input type="date" id="student-birth" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="student-birth-error" class="error-message hidden">Por favor, insira sua data de nascimento</div>
+                        </div>
+                        
+                        <div>
+                            <label for="student-password" class="block text-sm font-medium text-gray-700 mb-1">Senha*</label>
+                            <div class="relative">
+                                <input type="password" id="student-password" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 pr-10">
+                                <i class="fas fa-eye-slash absolute right-3 top-3 text-gray-400 cursor-pointer toggle-password"></i>
+                            </div>
+                            <div id="student-password-error" class="error-message hidden">A senha deve ter pelo menos 8 caracteres</div>
+                        </div>
+                        
+                        <div>
+                            <label for="student-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirmar Senha*</label>
+                            <div class="relative">
+                                <input type="password" id="student-confirm-password" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 pr-10">
+                                <i class="fas fa-eye-slash absolute right-3 top-3 text-gray-400 cursor-pointer toggle-password"></i>
+                            </div>
+                            <div id="student-confirm-password-error" class="error-message hidden">As senhas não coincidem</div>
+                        </div>
+                        
+                        <!-- School Info -->
+                        <div class="md:col-span-2 mt-4">
+                            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">
+                                <i class="fas fa-school mr-2 text-blue-600"></i> Informações Escolares
+                            </h3>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sua Escola*</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="school-selector p-3 rounded-lg cursor-pointer active" onclick="selectSchool(this, 'ETE Jurandir Bezerra Lins')">
+                                    <div class="flex items-center">
+                                        <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                            <i class="fas fa-star text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium">ETE Jurandir Bezerra Lins</h4>
+                                            <p class="text-xs text-gray-500">Escola Técnica Estadual</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="school-selector p-3 rounded-lg cursor-pointer" onclick="selectSchool(this, 'Outra Escola Pública')">
+                                    <div class="flex items-center">
+                                        <div class="bg-gray-100 p-2 rounded-full mr-3">
+                                            <i class="fas fa-university text-gray-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium">Outra Escola Pública</h4>
+                                            <p class="text-xs text-gray-500">Municipal/Estadual/Federal</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="school-selector p-3 rounded-lg cursor-pointer" onclick="selectSchool(this, 'Escola Particular')">
+                                    <div class="flex items-center">
+                                        <div class="bg-gray-100 p-2 rounded-full mr-3">
+                                            <i class="fas fa-graduation-cap text-gray-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium">Escola Particular</h4>
+                                            <p class="text-xs text-gray-500">Colégio Privado</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="student-school" value="ETE Jurandir Bezerra Lins">
+                            <div id="student-school-error" class="error-message hidden">Por favor, selecione sua escola</div>
+                        </div>
+                        
+                        <div id="other-school-container" class="md:col-span-2 hidden">
+                            <label for="other-school-name" class="block text-sm font-medium text-gray-700 mb-1">Nome da Escola*</label>
+                            <input type="text" id="other-school-name" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="other-school-name-error" class="error-message hidden">Por favor, insira o nome da sua escola</div>
+                        </div>
+                        
+                        <!-- Dynamic Grade and Class Selection -->
+                        <div id="ete-grade-container">
+                            <label for="student-grade" class="block text-sm font-medium text-gray-700 mb-1">Série/Ano*</label>
+                            <select id="student-grade" required 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Selecione</option>
+                                <option value="1 DS">1º Ano (DS)</option>
+                                <option value="1 TET">1º Ano (TET)</option>
+                                <option value="2 DS">2º Ano (DS)</option>
+                                <option value="2 TET">2º Ano (TET)</option>
+                                <option value="3 DS">3º Ano (DS)</option>
+                                <option value="3 TET">3º Ano (TET)</option>
+                            </select>
+                            <div id="student-grade-error" class="error-message hidden">Por favor, selecione sua série/ano</div>
+                        </div>
+                        
+                        <div id="ete-class-container">
+                            <label for="student-class" class="block text-sm font-medium text-gray-700 mb-1">Turma*</label>
+                            <select id="student-class" required 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Selecione</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                            </select>
+                            <div id="student-class-error" class="error-message hidden">Por favor, selecione sua turma</div>
+                        </div>
+                        
+                        <div id="other-grade-container" class="hidden">
+                            <label for="other-student-grade" class="block text-sm font-medium text-gray-700 mb-1">Ano*</label>
+                            <select id="other-student-grade" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Selecione</option>
+                                <option value="1">1º Ano</option>
+                                <option value="2">2º Ano</option>
+                                <option value="3">3º Ano</option>
+                            </select>
+                            <div id="other-student-grade-error" class="error-message hidden">Por favor, selecione seu ano</div>
+                        </div>
+                        
+                        <div id="other-class-container" class="hidden">
+                            <label for="other-student-class" class="block text-sm font-medium text-gray-700 mb-1">Turma*</label>
+                            <select id="other-student-class" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Selecione</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                            </select>
+                            <div id="other-student-class-error" class="error-message hidden">Por favor, selecione sua turma</div>
+                        </div>
+                        
+                        <!-- Olympiads -->
+                        <div class="md:col-span-2 mt-4">
+                            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">
+                                <i class="fas fa-medal mr-2 text-blue-600"></i> Olimpíadas de Interesse
+                            </h3>
+                            <p class="text-sm text-gray-500 mb-3">Selecione as olimpíadas que você pretende participar em 2025:</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="flex items-center">
+                                    <input id="student-oba" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <label for="student-oba" class="ml-2 block text-sm text-gray-700">OBA (Astronomia)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="student-obfep" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <label for="student-obfep" class="ml-2 block text-sm text-gray-700">OBFEP (Física)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="student-obmep" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <label for="student-obmep" class="ml-2 block text-sm text-gray-700">OBMEP (Matemática)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="student-onc" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <label for="student-onc" class="ml-2 block text-sm text-gray-700">ONC (Ciências)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="student-opeq" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <label for="student-opeq" class="ml-2 block text-sm text-gray-700">OPEQ (Química)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="student-other" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                    <label for="student-other" class="ml-2 block text-sm text-gray-700">Outras</label>
+                                </div>
+                            </div>
+                            <div id="student-olympiads-error" class="error-message hidden">Por favor, selecione pelo menos uma olimpíada</div>
+                        </div>
+                        
+                        <!-- Data Usage Explanation -->
+                        <div class="md:col-span-2 mt-4">
+                            <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-lg">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-info-circle text-blue-500 mt-1"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-blue-700">
+                                            <strong>Uso dos dados:</strong> As informações fornecidas serão utilizadas exclusivamente para que os professores possam acompanhar as inscrições dos estudantes nas olimpíadas científicas e fornecer o suporte necessário durante a preparação.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="md:col-span-2 mt-4">
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="student-terms" type="checkbox" required
+                                           class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="student-terms" class="font-medium text-gray-700">Eu concordo com os <a href="#" class="text-blue-600 hover:text-blue-500">Termos de Uso</a> e <a href="#" class="text-blue-600 hover:text-blue-500">Política de Privacidade</a></label>
+                                    <div id="student-terms-error" class="error-message hidden">Você deve aceitar os termos e condições</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit -->
+                        <div class="md:col-span-2 mt-6">
+                            <button type="submit" class="w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition flex items-center justify-center">
+                                <i class="fas fa-user-plus mr-2"></i> Cadastrar como Aluno
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Teacher Form -->
+            <div id="teacher-form" class="p-6 hidden">
+                <form id="register-teacher">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Personal Info -->
+                        <div class="md:col-span-2">
+                            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">
+                                <i class="fas fa-id-card mr-2 text-blue-600"></i> Informações Pessoais
+                            </h3>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-name" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo*</label>
+                            <input type="text" id="teacher-name" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="teacher-name-error" class="error-message hidden">Por favor, insira seu nome completo</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-email" class="block text-sm font-medium text-gray-700 mb-1">E-mail Institucional*</label>
+                            <input type="email" id="teacher-email" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <p class="text-xs text-gray-500 mt-1">Use seu e-mail da escola para verificação</p>
+                            <div id="teacher-email-error" class="error-message hidden">Por favor, insira um e-mail válido</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-cpf" class="block text-sm font-medium text-gray-700 mb-1">CPF*</label>
+                            <input type="text" id="teacher-cpf" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" 
+                                   placeholder="000.000.000-00">
+                            <div id="teacher-cpf-error" class="error-message hidden">Por favor, insira um CPF válido</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-birth" class="block text-sm font-medium text-gray-700 mb-1">Data de Nascimento*</label>
+                            <input type="date" id="teacher-birth" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="teacher-birth-error" class="error-message hidden">Por favor, insira sua data de nascimento</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-password" class="block text-sm font-medium text-gray-700 mb-1">Senha*</label>
+                            <div class="relative">
+                                <input type="password" id="teacher-password" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 pr-10">
+                                <i class="fas fa-eye-slash absolute right-3 top-3 text-gray-400 cursor-pointer toggle-password"></i>
+                            </div>
+                            <div id="teacher-password-error" class="error-message hidden">A senha deve ter pelo menos 8 caracteres</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirmar Senha*</label>
+                            <div class="relative">
+                                <input type="password" id="teacher-confirm-password" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 pr-10">
+                                <i class="fas fa-eye-slash absolute right-3 top-3 text-gray-400 cursor-pointer toggle-password"></i>
+                            </div>
+                            <div id="teacher-confirm-password-error" class="error-message hidden">As senhas não coincidem</div>
+                        </div>
+                        
+                        <!-- School Info -->
+                        <div class="md:col-span-2 mt-4">
+                            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">
+                                <i class="fas fa-school mr-2 text-blue-600"></i> Informações Profissionais
+                            </h3>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label for="teacher-school" class="block text-sm font-medium text-gray-700 mb-1">Escola*</label>
+                            <select id="teacher-school" required 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Selecione sua escola</option>
+                                <option value="ETE Jurandir Bezerra Lins">ETE Jurandir Bezerra Lins</option>
+                                <option value="Outra Escola">Outra Escola Pública/Privada</option>
+                            </select>
+                            <div id="teacher-school-error" class="error-message hidden">Por favor, selecione sua escola</div>
+                        </div>
+                        
+                        <div id="teacher-other-school-container" class="md:col-span-2 hidden">
+                            <label for="teacher-other-school-name" class="block text-sm font-medium text-gray-700 mb-1">Nome da Escola*</label>
+                            <input type="text" id="teacher-other-school-name" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="teacher-other-school-name-error" class="error-message hidden">Por favor, insira o nome da sua escola</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-subject" class="block text-sm font-medium text-gray-700 mb-1">Disciplina Principal*</label>
+                            <select id="teacher-subject" required 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="">Selecione</option>
+                                <option value="Matemática">Matemática</option>
+                                <option value="Física">Física</option>
+                                <option value="Astronomia">Astronomia</option>
+                                <option value="Química">Química</option>
+                                <option value="Biologia">Biologia</option>
+                                <option value="Ciências">Ciências</option>
+                                <option value="Outra">Outra</option>
+                            </select>
+                            <div id="teacher-subject-error" class="error-message hidden">Por favor, selecione sua disciplina</div>
+                        </div>
+                        
+                        <div id="teacher-other-subject-container" class="hidden">
+                            <label for="teacher-other-subject" class="block text-sm font-medium text-gray-700 mb-1">Especifique a Disciplina*</label>
+                            <input type="text" id="teacher-other-subject" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <div id="teacher-other-subject-error" class="error-message hidden">Por favor, especifique sua disciplina</div>
+                        </div>
+                        
+                        <div>
+                            <label for="teacher-registration" class="block text-sm font-medium text-gray-700 mb-1">Registro Docente (Caso tenha)</label>
+                            <input type="text" id="teacher-registration" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" 
+                                   placeholder="Número de registro">
+                        </div>
+                        
+                        <!-- Teacher Features -->
+                        <div class="md:col-span-2 mt-4">
+                            <h3 class="text-lg font-medium text-gray-800 mb-4 border-b pb-2">
+                                <i class="fas fa-chalkboard mr-2 text-blue-600"></i> Recursos para Professores
+                            </h3>
+                            
+                            <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-info-circle text-blue-400"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-blue-700">
+                                            Professores da ETE Jurandir Bezerra Lins terão acesso exclusivo ao ranking de alunos da escola e poderão enviar materiais complementares.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input id="teacher-calendar" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" checked disabled>
+                                    </div>
+                                    <div class="ml-3 text-sm">
+                                        <label for="teacher-calendar" class="font-medium text-gray-700">Acesso ao Calendário de Olimpíadas</label>
+                                        <p class="text-gray-500">Datas importantes e prazos de todas as competições</p>
+                                    </div>
+                                </div>
+                                
+                                <div id="ete-features" class="space-y-4">
+                                    <div class="flex items-start">
+                                        <div class="flex items-center h-5">
+                                            <input id="teacher-ranking" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" checked disabled>
+                                        </div>
+                                        <div class="ml-3 text-sm">
+                                            <label for="teacher-ranking" class="font-medium text-gray-700">Acesso ao Ranking da ETE Jurandir Bezerra Lins</label>
+                                            <p class="text-gray-500">Desempenho dos alunos da sua escola nas olimpíadas</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start">
+                                        <div class="flex items-center h-5">
+                                            <input id="teacher-materials" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" checked disabled>
+                                        </div>
+                                        <div class="ml-3 text-sm">
+                                            <label for="teacher-materials" class="font-medium text-gray-700">Enviar Materiais Complementares</label>
+                                            <p class="text-gray-500">Compartilhe exercícios, listas e conteúdes com seus alunos</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-start">
+                                        <div class="flex items-center h-5">
+                                            <input id="teacher-reports" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" checked disabled>
+                                        </div>
+                                        <div class="ml-3 text-sm">
+                                            <label for="teacher-reports" class="font-medium text-gray-700">Relatórios de Desempenho</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div id="other-school-features" class="hidden">
+                                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                        <div class="flex">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-info-circle text-yellow-400"></i>
+                                            </div>
+                                            <div class="ml-3">
+                                                <p class="text-sm text-yellow-700">
+                                                    Professores de outras escolas terão acesso básico à plataforma. Para solicitar acesso ao ranking de sua escola, entre em contato após o cadastro.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="md:col-span-2 mt-4">
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="teacher-terms" type="checkbox" required
+                                           class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="teacher-terms" class="font-medium text-gray-700">Eu concordo com os <a href="#" class="text-blue-600 hover:text-blue-500">Termos de Uso</a> e <a href="#" class="text-blue-600 hover:text-blue-500">Política de Privacidade</a></label>
+                                    <div id="teacher-terms-error" class="error-message hidden">Você deve aceitar os termos e condições</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit -->
+                        <div class="md:col-span-2 mt-6">
+                            <button type="submit" class="w-full px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition flex items-center justify-center">
+                                <i class="fas fa-user-tie mr-2"></i> Cadastrar como Professor
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Login Prompt -->
+        <div class="max-w-4xl mx-auto mt-8 text-center">
+            <p class="text-gray-600">Já possui uma conta? <a href="index.html" class="text-blue-600 font-medium hover:underline">Faça login aqui</a></p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-medal text-2xl mr-3 text-yellow-400"></i>
+                        <span class="text-xl font-bold">Olympic School</span>
+                    </div>
+                    <p class="text-gray-400 mt-1 text-sm">Preparação para Olimpíadas Científicas 2025</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>© 2025 Olympic School. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Switch between student and teacher forms
+        function switchForm(formType) {
+            if(formType === 'student') {
+                document.getElementById('student-tab').classList.add('active');
+                document.getElementById('teacher-tab').classList.remove('active');
+                document.getElementById('student-form').classList.remove('hidden');
+                document.getElementById('teacher-form').classList.add('hidden');
+            } else {
+                document.getElementById('teacher-tab').classList.add('active');
+                document.getElementById('student-tab').classList.remove('active');
+                document.getElementById('teacher-form').classList.remove('hidden');
+                document.getElementById('student-form').classList.add('hidden');
+            }
+        }
+        
+        // School selection for students
+        function selectSchool(element, schoolName) {
+            // Remove active class from all school selectors
+            document.querySelectorAll('.school-selector').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Add active class to clicked element
+            element.classList.add('active');
+            
+            // Update hidden input value
+            document.getElementById('student-school').value = schoolName;
+            
+            // Show/hide other school name input
+            if(schoolName === 'ETE Jurandir Bezerra Lins') {
+                document.getElementById('other-school-container').classList.add('hidden');
+                // Show ETE specific grade and class
+                document.getElementById('ete-grade-container').classList.remove('hidden');
+                document.getElementById('ete-class-container').classList.remove('hidden');
+                document.getElementById('other-grade-container').classList.add('hidden');
+                document.getElementById('other-class-container').classList.add('hidden');
+                // Make ETE fields required
+                document.getElementById('student-grade').required = true;
+                document.getElementById('student-class').required = true;
+                document.getElementById('other-student-grade').required = false;
+                document.getElementById('other-student-class').required = false;
+            } else {
+                document.getElementById('other-school-container').classList.remove('hidden');
+                // Show general grade and class
+                document.getElementById('ete-grade-container').classList.add('hidden');
+                document.getElementById('ete-class-container').classList.add('hidden');
+                document.getElementById('other-grade-container').classList.remove('hidden');
+                document.getElementById('other-class-container').classList.remove('hidden');
+                // Make general fields required
+                document.getElementById('student-grade').required = false;
+                document.getElementById('student-class').required = false;
+                document.getElementById('other-student-grade').required = true;
+                document.getElementById('other-student-class').required = true;
+            }
+        }
+        
+        // School selection for teachers
+        document.getElementById('teacher-school').addEventListener('change', function() {
+            if(this.value === 'Outra Escola') {
+                document.getElementById('teacher-other-school-container').classList.remove('hidden');
+                document.getElementById('ete-features').classList.add('hidden');
+                document.getElementById('other-school-features').classList.remove('hidden');
+            } else {
+                document.getElementById('teacher-other-school-container').classList.add('hidden');
+                if(this.value === 'ETE Jurandir Bezerra Lins') {
+                    document.getElementById('ete-features').classList.remove('hidden');
+                    document.getElementById('other-school-features').classList.add('hidden');
+                } else {
+                    document.getElementById('ete-features').classList.add('hidden');
+                    document.getElementById('other-school-features').classList.remove('hidden');
+                }
+            }
+        });
+        
+        // Subject selection for teachers
+        document.getElementById('teacher-subject').addEventListener('change', function() {
+            if(this.value === 'Outra') {
+                document.getElementById('teacher-other-subject-container').classList.remove('hidden');
+            } else {
+                document.getElementById('teacher-other-subject-container').classList.add('hidden');
+            }
+        });
+        
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.replace('fa-eye-slash', 'fa-eye');
+                } else {
+                    input.type = 'password';
+                    this.classList.replace('fa-eye', 'fa-eye-slash');
+                }
+            });
+        });
+        
+        // CPF mask
+        document.getElementById('student-cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 3) {
+                value = value.substring(0, 3) + '.' + value.substring(3);
+            }
+            if (value.length > 7) {
+                value = value.substring(0, 7) + '.' + value.substring(7);
+            }
+            if (value.length > 11) {
+                value = value.substring(0, 11) + '-' + value.substring(11, 13);
+            }
+            
+            e.target.value = value.substring(0, 14);
+        });
+        
+        document.getElementById('teacher-cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 3) {
+                value = value.substring(0, 3) + '.' + value.substring(3);
+            }
+            if (value.length > 7) {
+                value = value.substring(0, 7) + '.' + value.substring(7);
+            }
+            if (value.length > 11) {
+                value = value.substring(0, 11) + '-' + value.substring(11, 13);
+            }
+            
+            e.target.value = value.substring(0, 14);
+        });
+        
+        // Phone mask
+        document.getElementById('student-phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                value = '(' + value.substring(0, 2) + ') ' + value.substring(2);
+            }
+            if (value.length > 10) {
+                value = value.substring(0, 10) + '-' + value.substring(10);
+            }
+            
+            e.target.value = value.substring(0, 15);
+        });
+        
+        // Form validation and submission
+        document.getElementById('register-student').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset error states
+            document.querySelectorAll('.error-message').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            
+            let isValid = true;
+            
+            // Validate required fields
+            const requiredFields = [
+                'student-name', 'student-email', 'student-cpf', 'student-birth',
+                'student-password', 'student-confirm-password', 'student-school',
+                'student-grade', 'student-class', 'student-terms'
+            ];
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    document.getElementById(`${fieldId}-error`).classList.remove('hidden');
+                    field.classList.add('input-error');
+                    isValid = false;
+                }
+            });
+            
+            // Validate email format
+            const email = document.getElementById('student-email');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                document.getElementById('student-email-error').classList.remove('hidden');
+                email.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate CPF length (with mask)
+            const cpf = document.getElementById('student-cpf');
+            if (cpf.value.length < 14) {
+                document.getElementById('student-cpf-error').classList.remove('hidden');
+                cpf.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate password length
+            const password = document.getElementById('student-password');
+            if (password.value.length < 8) {
+                document.getElementById('student-password-error').classList.remove('hidden');
+                password.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate password match
+            const confirmPassword = document.getElementById('student-confirm-password');
+            if (password.value !== confirmPassword.value) {
+                document.getElementById('student-confirm-password-error').classList.remove('hidden');
+                confirmPassword.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate at least one olympiad is selected
+            const olympiadCheckboxes = document.querySelectorAll('#student-form input[type="checkbox"]');
+            let atLeastOneChecked = false;
+            olympiadCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) atLeastOneChecked = true;
+            });
+            
+            if (!atLeastOneChecked) {
+                document.getElementById('student-olympiads-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // If form is valid, proceed with submission
+            if (isValid) {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Cadastrando...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    alert('Cadastro de aluno realizado com sucesso! Você será redirecionado para a página inicial.');
+                    
+                    // Redirect to index.html
+                    window.location.href = 'index.html';
+                    
+                    // Reset form and button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            }
+        });
+        
+        // Teacher form validation and submission
+        document.getElementById('register-teacher').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset error states
+            document.querySelectorAll('.error-message').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            
+            let isValid = true;
+            
+            // Validate required fields
+            const requiredFields = [
+                'teacher-name', 'teacher-email', 'teacher-cpf', 'teacher-birth',
+                'teacher-password', 'teacher-confirm-password', 'teacher-school',
+                'teacher-subject', 'teacher-terms'
+            ];
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    document.getElementById(`${fieldId}-error`).classList.remove('hidden');
+                    field.classList.add('input-error');
+                    isValid = false;
+                }
+            });
+            
+            // Validate email format
+            const email = document.getElementById('teacher-email');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                document.getElementById('teacher-email-error').classList.remove('hidden');
+                email.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate CPF length (with mask)
+            const cpf = document.getElementById('teacher-cpf');
+            if (cpf.value.length < 14) {
+                document.getElementById('teacher-cpf-error').classList.remove('hidden');
+                cpf.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate password length
+            const password = document.getElementById('teacher-password');
+            if (password.value.length < 8) {
+                document.getElementById('teacher-password-error').classList.remove('hidden');
+                password.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate password match
+            const confirmPassword = document.getElementById('teacher-confirm-password');
+            if (password.value !== confirmPassword.value) {
+                document.getElementById('teacher-confirm-password-error').classList.remove('hidden');
+                confirmPassword.classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate other school name if "Other School" is selected
+            if (document.getElementById('teacher-school').value === 'Outra Escola' && 
+                !document.getElementById('teacher-other-school-name').value.trim()) {
+                document.getElementById('teacher-other-school-name-error').classList.remove('hidden');
+                document.getElementById('teacher-other-school-name').classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Validate other subject if "Other" is selected
+            if (document.getElementById('teacher-subject').value === 'Outra' && 
+                !document.getElementById('teacher-other-subject').value.trim()) {
+                document.getElementById('teacher-other-subject-error').classList.remove('hidden');
+                document.getElementById('teacher-other-subject').classList.add('input-error');
+                isValid = false;
+            }
+            
+            // If form is valid, proceed with submission
+            if (isValid) {
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Cadastrando...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    alert('Cadastro de professor realizado com sucesso! Você será redirecionado para a página inicial.');
+                    
+                    // Redirect to index.html
+                    window.location.href = 'index.html';
+                    
+                    // Reset form and button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+
